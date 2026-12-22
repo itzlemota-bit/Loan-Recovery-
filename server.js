@@ -4,6 +4,7 @@ const { createClient } = require('@supabase/supabase-js');
 const QRCode = require('qrcode');
 const crypto = require('crypto');
 const app = express();
+app.set('trust proxy', 1);
 const port = process.env.PORT || 3000;
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 app.use(express.urlencoded({ extended: false }));
