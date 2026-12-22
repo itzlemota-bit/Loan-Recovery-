@@ -1,0 +1,1 @@
+const el=document.getElementById('timer');if(el){const expiry=Number(el.dataset.expiry);function tick(){const left=Math.max(0,expiry-Date.now());const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);el.textContent=left?`Link expires in ${m}:${String(s).padStart(2,'0')}`:'Payment link expired';if(!left)location.reload()}tick();setInterval(tick,1000)}

@@ -1,0 +1,15 @@
+{
+  "name": "upi-payment-portal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "UPI payment link portal with manual admin verification",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "express-session": "^1.18.2",
+    "qrcode": "^1.5.4"
+  }
+}
