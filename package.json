@@ -1,11 +1,15 @@
 {
   "name": "upi-payment-portal-v3",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "UPI payment-link portal with manual UTR verification",
   "main": "server.js",
-  "scripts": {"start": "node server.js"},
-  "engines": {"node": ">=18"},
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
     "express": "^4.21.2",
