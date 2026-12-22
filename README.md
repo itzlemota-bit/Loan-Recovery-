@@ -1,23 +1,11 @@
-# UPI Payment Portal
+# UPI Payment Portal v3
 
-A small Express app with Supabase storage, a 15-minute payment link, UPI QR generation, 12-digit UTR submission, and manual admin approval.
+Express + Supabase manual-verification demo. Includes a styled customer payment page, QR, UPI app deep-link buttons, 12-digit UTR submission, admin settings for UPI ID/payee name, amount-based 15-minute links, and copy-link control.
 
-## Required environment variables
-Copy `.env.example` values into your host's environment settings. Do not commit `.env` or expose `SUPABASE_SERVICE_ROLE_KEY` in browser code.
+## Deploy
+1. Upload the **contents** of this folder to the root of the GitHub repository (not the ZIP file itself).
+2. Render should use Build Command `npm install` and Start Command `npm start`.
+3. Keep the existing Render environment variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server-only Supabase secret/service-role key), `ADMIN_PASSWORD`, `SESSION_SECRET`, `UPI_ID`, `PAYEE_NAME`, and `NODE_ENV=production`.
+4. In Supabase SQL Editor, create `portal_settings` using the SQL provided separately in setup instructions. The `payments` table from the earlier version is still required.
 
-- `SUPABASE_URL`: Supabase Project URL
-- `SUPABASE_SERVICE_ROLE_KEY`: server-only service role/secret key
-- `ADMIN_PASSWORD`: strong admin password
-- `SESSION_SECRET`: long random secret
-- `UPI_ID`: Indian UPI ID
-- `PAYEE_NAME`: UPI payee name
-- `NODE_ENV=production`
-
-## Supabase
-The `payments` table must exist with columns: `id`, `token`, `amount`, `upi_id`, `payee_name`, `utr`, `status`, `expires_at`, `created_at`, `submitted_at`, `reviewed_at`. The SQL previously run in the setup conversation creates this table. Keep RLS enabled; this app accesses it only from the server using the service-role key.
-
-## Run locally
-`npm install` then configure environment variables and run `npm start`.
-
-## Important
-UTR submission is not proof of payment. Admin must verify the actual credit in the UPI/bank account before approving. This is a manual-verification starter, not a regulated payment gateway. Session storage is in-memory and is suitable only for a small demo; use a persistent session store before production. Add HTTPS and a persistent session store before accepting real customer payments.
+Do not expose the service-role/secret key in browser code or commit `.env` files. UTR submission is not proof of payment: verify actual funds received in your bank/UPI account before approving. This is a manual-verification starter, not a regulated payment gateway. App buttons use the generic `upi://pay` intent; actual app selection depends on the phone and installed apps. For production, use a persistent session store, CSRF protection, HTTPS, and proper operational/security review.
